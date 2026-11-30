@@ -21,6 +21,8 @@ if (key && typeof window !== 'undefined') {
     defaults: '2025-05-24',
     capture_pageview: 'history_change',
     person_profiles: 'identified_only',
+    // /privacy does not mention recordings, and the PostHog project has them enabled, so keep them off here.
+    disable_session_recording: true,
     opt_out_capturing_by_default: true,
     cookieless_mode: 'on_reject',
   });
