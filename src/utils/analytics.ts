@@ -1,9 +1,9 @@
+import posthog from 'posthog-js';
+
 /**
- * Analytics tracking utility
- * 
- * This is a scaffold for analytics integration.
- * Currently logs events to console in development.
- * Can be easily swapped for Plausible, Umami, GA4, or other providers.
+ * Analytics tracking utility. Sends custom events to PostHog (initialised in
+ * src/instrumentation-client.ts, consent handled by CookieConsent). A no-op when PostHog is not
+ * configured or on the server, and logs to the console in development.
  */
 
 interface AnalyticsEvent {
@@ -24,8 +24,11 @@ export function track(eventName: string, payload?: Record<string, unknown>): voi
     console.log('[Analytics]', event);
   }
 
-  // Production: Add your analytics provider here
-  // Examples:
+  if (typeof window !== 'undefined' && posthog.__loaded) {
+    posthog.capture(eventName, payload);
+  }
+
+  // Other providers, if ever needed:
   
   // Plausible:
   // if (window.plausible) {

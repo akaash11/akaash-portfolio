@@ -5,6 +5,7 @@ import { Box, Chip, Container, Stack, Typography } from '@mui/material';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BlogPostBody from '@/components/BlogPost';
+import ReadTracker from '@/components/ReadTracker';
 import { siteConfig } from '@/config/site';
 import { blogPosts, getPost } from '@/data/blog';
 import { readPostMarkdown } from '@/utils/blog';
@@ -85,7 +86,10 @@ export default async function BlogPostPage({ params }: Props) {
               <Chip key={t} label={t} size="small" variant="outlined" />
             ))}
           </Stack>
-          <BlogPostBody markdown={markdown} />
+          <div id="post-body">
+            <BlogPostBody markdown={markdown} />
+          </div>
+          <ReadTracker slug={post.slug} tags={post.tags} targetId="post-body" />
         </Container>
       </Box>
       <Footer />

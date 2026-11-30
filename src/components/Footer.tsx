@@ -5,6 +5,8 @@ import { Box, Typography, IconButton } from '@mui/material';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import XIcon from '@mui/icons-material/X';
+import Link from 'next/link';
+import { OPEN_COOKIE_SETTINGS } from '@/components/CookieConsent';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -54,6 +56,18 @@ export default function Footer() {
           </Typography>
           <Typography variant="caption" color="text.disabled" sx={{ fontSize: '0.75rem' }}>
             © {currentYear} Akaash Trivedi. All rights reserved.
+          </Typography>
+          <Typography variant="caption" color="text.disabled" sx={{ fontSize: '0.75rem', display: 'block', mt: 0.5 }}>
+            <Link href="/privacy" style={{ color: 'inherit' }}>Privacy</Link>
+            {' · '}
+            <Box
+              component="button"
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
+              sx={{ all: 'unset', cursor: 'pointer', textDecoration: 'underline', '&:focus-visible': { outline: '2px solid', outlineOffset: 2 } }}
+            >
+              Cookie settings
+            </Box>
           </Typography>
         </Box>
 
