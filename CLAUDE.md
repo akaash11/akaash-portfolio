@@ -36,3 +36,12 @@ Akaash's public site at **akaash.app**. Next.js 16 App Router + MUI, auto-deploy
 - Verify `npm run build` and `npm run lint` pass before finishing.
 
 Working prompts for this repo: `~/Desktop/Projects/brain2/60_Projects/prompts/`
+
+## Analytics (added 2026-11-30)
+Humans: PostHog + consent dialog. Bots and AI agents: server-side log in `src/proxy.ts`. Weekly traffic email:
+Vercel cron. **Read `docs/analytics.md` before touching any of it** (`proxy.ts`, `src/utils/bot-classify.ts`,
+`src/instrumentation-client.ts`, `CookieConsent.tsx`, `ReadTracker.tsx`, `src/app/api/cron/`, `/privacy`).
+- This repo is public: docs here hold architecture and env var **names** only. Project IDs, database project
+  refs, email addresses and the private reasoning go in `brain2/60_Projects/akaash-portfolio-analytics.md`.
+- If you change what is collected, update `/privacy` (`src/app/privacy/page.tsx`) in the same commit.
+- `npm test` runs vitest. Keep `npm run lint` and `npm run build` green.
